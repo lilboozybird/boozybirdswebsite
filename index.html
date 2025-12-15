@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misa's Lucid Dreams</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #0a0a0a, #1a0a1a);
+            color: #d4d4d4;
+            font-family: 'Cormorant Garamond', serif;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(139, 0, 139, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4em;
+            color: #e8d4f0;
+            text-shadow: 0 0 20px rgba(139, 0, 139, 0.5);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #b8a8c0;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        
+        .divider {
+            width: 300px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #8b008b, transparent);
+            margin: 40px auto;
+        }
+        
+        .gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .art-piece {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #4a2a4a;
+            background: #0f0a0f;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .art-piece:hover {
+            transform: translateY(-10px);
+            border-color: #8b008b;
+            box-shadow: 0 15px 40px rgba(139, 0, 139, 0.3);
+        }
+        
+        .art-container {
+            aspect-ratio: 3/4;
+            background: #1a0f1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .art-container::before {
+            content: 'Your Art Here';
+            font-family: 'Cinzel', serif;
+            font-size: 1.5em;
+            color: #4a2a4a;
+            letter-spacing: 2px;
+        }
+        
+        .art-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .art-piece:hover img {
+            transform: scale(1.05);
+        }
+        
+        .art-info {
+            padding: 25px;
+            border-top: 1px solid #2a1a2a;
+        }
+        
+        .art-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4em;
+            color: #e8d4f0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .art-description {
+            color: #9a8a9a;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .add-art-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b008b, #4b0082);
+            color: white;
+            border: 2px solid #b8a8c0;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(139, 0, 139, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .add-art-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 30px rgba(139, 0, 139, 0.6);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(to bottom, #1a0a1a, #0f0514);
+            padding: 40px;
+            border: 2px solid #8b008b;
+            border-radius: 4px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(139, 0, 139, 0.5);
+        }
+        
+        .modal h2 {
+            font-family: 'Cinzel', serif;
+            color: #e8d4f0;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            color: #b8a8c0;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0a0a0a;
+            border: 1px solid #4a2a4a;
+            color: #d4d4d4;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8b008b;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #8b008b, #4b0082);
+            color: white;
+            border-color: #b8a8c0;
+        }
+        
+        .btn-save:hover {
+            box-shadow: 0 5px 20px rgba(139, 0, 139, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .btn-cancel {
+            background: transparent;
+            color: #b8a8c0;
+            border-color: #4a2a4a;
+        }
+        
+        .btn-cancel:hover {
+            border-color: #8b008b;
+            color: #e8d4f0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Misa's Lucid Dreams</h1>
+        <p class="subtitle">Portfolio</p>
+        <div class="divider"></div>
+    </header>
+    
+    <div class="gallery" id="gallery">
+        <!-- Sample art pieces -->
+        <div class="art-piece">
+            <div class="art-container"></div>
+            <div class="art-info">
+                <h3 class="art-title">Nocturnal Reverie</h3>
+                <p class="art-description">A journey through the shadows of midnight contemplation</p>
+            </div>
+        </div>
+        
+        <div class="art-piece">
+            <div class="art-container"></div>
+            <div class="art-info">
+                <h3 class="art-title">Ethereal Whispers</h3>
+                <p class="art-description">Where dreams meet the veil of reality</p>
+            </div>
+        </div>
+        
+        <div class="art-piece">
+            <div class="art-container"></div>
+            <div class="art-info">
+                <h3 class="art-title">Crimson Eclipse</h3>
+                <p class="art-description">The beauty found in darkness and light intertwined</p>
+            </div>
+        </div>
+    </div>
+    
+    <button class="add-art-btn" onclick="openModal()">+</button>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>Add New Artwork</h2>
+            <form id="artForm">
+                <div class="form-group">
+                    <label for="artTitle">Title</label>
+                    <input type="text" id="artTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="artDescription">Description</label>
+                    <textarea id="artDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="artImage">Image URL</label>
+                    <input type="url" id="artImage" placeholder="https://...">
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Add Artwork</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        let artworks = [];
+        
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('artForm').reset();
+        }
+        
+        document.getElementById('artForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('artTitle').value;
+            const description = document.getElementById('artDescription').value;
+            const imageUrl = document.getElementById('artImage').value;
+            
+            addArtwork(title, description, imageUrl);
+            closeModal();
+        });
+        
+        function addArtwork(title, description, imageUrl) {
+            const gallery = document.getElementById('gallery');
+            const artPiece = document.createElement('div');
+            artPiece.className = 'art-piece';
+            
+            const artContainer = document.createElement('div');
+            artContainer.className = 'art-container';
+            
+            if (imageUrl) {
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = title;
+                artContainer.innerHTML = '';
+                artContainer.appendChild(img);
+            }
+            
+            const artInfo = document.createElement('div');
+            artInfo.className = 'art-info';
+            artInfo.innerHTML = `
+                <h3 class="art-title">${title}</h3>
+                <p class="art-description">${description}</p>
+            `;
+            
+            artPiece.appendChild(artContainer);
+            artPiece.appendChild(artInfo);
+            gallery.appendChild(artPiece);
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
